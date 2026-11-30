@@ -24,6 +24,22 @@ The branch includes current Dexter `main`. Trap Tails still uses Upstash for pri
 
 Screenshots show [Cloud Cannery](qa/m4/cannery.webp), [Rain Barrel Yard](qa/m4/barrel.webp), the [four-runner roster](qa/m4/roster.webp), [Lab Mekanisme](qa/m4/contraptions.webp), and the [shared workshop](qa/m4/workshop.webp).
 
-## Pending release gates
+## Production status
 
-Preview authorization and real Upstash, NAT/TURN, cross-device play, repeated deployed matches, and room-budget checks remain open for M5. Gamepad support has been exercised with virtual standard-profile controllers. Physical device testing remains open. Character customization and the later M6–M7 modes remain roadmap work.
+Party shipped with PR #23. On 2026-11-30, the production game page returned HTTP `200`. The room API returned `404` for a read-only lookup of an absent room, consistent with a working Upstash read. Cross-device play, NAT/TURN, repeated full matches, storage budgets, and physical gamepads still need production verification. [Merged PR](https://github.com/pramudyanuar/dexter/pull/23) · [Vercel deployment](https://vercel.com/yanuars-projects/dexter/3MMDLo8SnRJ1W4wm8JSvAi1yS5v1)
+
+## Production feedback
+
+Dexter's `/api/game-bugs/export` returned `200` and listed 12 open Trap Tails reports on 2026-11-30. A test with an invalid report returned `400`, and the admin endpoint returned `401` without an admin session. The status of the reports was left open.
+
+- **Navigation and readability.** Six reports cover duplicate controls, workshop and trap-room navigation, readability, the name and room-code layout, scrolling and contrast in the room form, and English UI copy.
+- **Invitations.** The link fills in the room code. A new guest still submits the join form. Verify the requested invite flow for both returning guests and guests who still need to enter a name.
+- **Build controls.** Check rotation and flip in the preview and in placed objects. The first keyboard layout currently uses `F` to place, so the requested `R` and `F` bindings need coordination with multiplayer controls. The portal currently uses a fixed 3.5-unit offset. The report asks for an adjustable endpoint within a maximum distance.
+- **Party rules.** The reports also request six players, immediate removal on disconnect, and bombs that can remove base platforms. These decisions affect roster and scoring, reconnect behavior, and arena reachability. They need owner approval before implementation.
+
+## Active roadmap
+
+- **M6.** Prioritize production feedback on invites, build controls, and readability. Continue local multiplayer refinements, the illustrated item inventory, character selection, and original cosmetics.
+- **M7.** Free Play Editor with local map saves, Challenge Time Trials, presets and modifiers, the remaining object variants, and more original arenas. Creative Mode and private map sharing have been removed from the roadmap.
+
+The comparison with Ultimate Chicken Horse's object list surfaced two optional mechanics for later review: a proximity-triggered falling hazard and a platform that responds to player input. Trap Tails already has a board that collapses after landing and an automatically rotating platform. These references describe gameplay behavior. Any Trap Tails versions would use original assets. [Object catalogue](https://ultimate-chicken-horse.fandom.com/wiki/Category:Objects) · [Developer update notes](https://www.cleverendeavourgames.com/annifursary-update)
